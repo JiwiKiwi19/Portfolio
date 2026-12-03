@@ -200,7 +200,8 @@ const Hero = () => {
         @media (max-width: 768px) {
           #top { grid-template-columns: 1fr !important; }
           #top > div:first-child { min-height: 45vw; }
-          #top > div:first-child > .portrait-frame { margin: 20px 20px 0 !important; height: 240px; flex: none !important; }
+          #top > div:first-child > .portrait-frame { margin: 20px auto 0 !important; width: calc(100% - 40px); max-width: 300px; height: auto; aspect-ratio: 784 / 1344; flex: none !important; }
+          #top > div:first-child > .portrait-frame img { transform: none; object-position: center !important; }
           #top > div:last-child { padding: 28px 24px 48px !important; }
         }
       `}</style>
