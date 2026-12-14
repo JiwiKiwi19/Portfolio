@@ -9,16 +9,12 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-4">
+    <main className="board flex min-h-screen items-center justify-center px-4">
       <div className="text-center">
-        <p className="slug text-primary">§404 · Not found</p>
-        <h1 className="mt-4 font-display text-6xl font-normal leading-none text-foreground">This street <em>doesn't exist.</em></h1>
-        <p className="mt-3 text-muted-foreground">The page you're looking for isn't here.</p>
-        <a
-          href="/"
-          className="mt-8 inline-flex border border-foreground px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
-        >
-          Return to Home
+        <h1 className="font-display text-[clamp(3.5rem,12vw,6rem)] font-black leading-[0.9]">Foul ball</h1>
+        <p className="mt-4 text-muted-foreground">There is no page at this address (error 404).</p>
+        <a href="/" className="btn-primary mt-8">
+          Back to the home page
         </a>
       </div>
     </main>

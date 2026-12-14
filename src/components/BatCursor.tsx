@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 
 // The SVG is drawn horizontally (handle left, barrel right) at half the viewBox
 // scale, so the end of the barrel (viewBox 196,32) lands at (98px, 16px).
@@ -8,7 +8,8 @@ const TIP_Y = 16;
 // with the handle trailing down-right.
 const TILT = -135;
 
-const BatCursor = () => {
+// The bat replaces the pointer only over its target (the pitch canvas).
+const BatCursor = ({ targetRef }: { targetRef: RefObject<HTMLElement> }) => {
   // Only show the bat for a real mouse, and only once it has moved
   // (touch devices never fire hover-style pointer moves, so it would sit mid-screen).
   const [hasFinePointer, setHasFinePointer] = useState(false);
@@ -26,7 +27,8 @@ const BatCursor = () => {
   }, []);
 
   useEffect(() => {
-    if (!hasFinePointer) return;
+    const target = targetRef.current;
+    if (!hasFinePointer || !target) return;
 
     let swingTimer: number | undefined;
 
@@ -46,26 +48,28 @@ const BatCursor = () => {
       swingTimer = window.setTimeout(() => setIsSwinging(false), 300);
     };
 
-    window.addEventListener("pointermove", move, { passive: true });
-    window.addEventListener("pointerdown", move, { passive: true });
-    window.addEventListener("mousedown", swing);
-    document.documentElement.addEventListener("mouseleave", hide);
+    target.addEventListener("pointermove", move, { passive: true });
+    target.addEventListener("pointerdown", swing);
+    target.addEventListener("pointerleave", hide);
+    // Scrolling moves the canvas out from under a still pointer.
+    window.addEventListener("scroll", hide, { passive: true });
 
     return () => {
       window.clearTimeout(swingTimer);
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerdown", move);
-      window.removeEventListener("mousedown", swing);
-      document.documentElement.removeEventListener("mouseleave", hide);
+      target.removeEventListener("pointermove", move);
+      target.removeEventListener("pointerdown", swing);
+      target.removeEventListener("pointerleave", hide);
+      window.removeEventListener("scroll", hide);
     };
-  }, [hasFinePointer]);
+  }, [hasFinePointer, targetRef]);
 
-  // Hide the native cursor everywhere (links, buttons, inputs included) while the bat is shown.
+  // Hide the native cursor on the target while the bat is shown.
   useEffect(() => {
-    if (!hasFinePointer || !isActive) return;
-    document.documentElement.classList.add("bat-cursor-active");
-    return () => document.documentElement.classList.remove("bat-cursor-active");
-  }, [hasFinePointer, isActive]);
+    const target = targetRef.current;
+    if (!hasFinePointer || !isActive || !target) return;
+    target.classList.add("bat-zone");
+    return () => target.classList.remove("bat-zone");
+  }, [hasFinePointer, isActive, targetRef]);
 
   if (!hasFinePointer || !isActive) return null;
 

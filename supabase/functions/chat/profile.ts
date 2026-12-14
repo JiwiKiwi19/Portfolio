@@ -12,7 +12,7 @@ export const PROFILE = {
   goesBy: "Jiwon (also Daniel on his résumé)",
   pronouns: "he/him",
   headline: "Computer Science student at Western University and Software Engineering Intern at INVENTIS Korea",
-  focus: ["Software engineering", "Machine learning", "Full-stack web development", "GPU computing"],
+  focus: ["Real-time data systems", "Simulation software", "Full-stack web development", "Machine learning"],
   based: "London, ON (Western University) and Aurora, ON; currently in Seoul, South Korea for his internship",
   lookingFor:
     "Internship opportunities, hackathon teams, and collaborations. The fastest way to reach him is email.",
@@ -33,10 +33,12 @@ export const PROFILE = {
       period: "Sep 2026 – Feb 2027",
       status: "current",
       highlights: [
-        "Traced 36 REST API flows across the multi-layer C#/ASP.NET backend of a dealer management SaaS platform, and documented each as a Mermaid sequence diagram to map end-to-end request flow for the team.",
-        "Configured a Unity development environment (Unity Hub, VR Builder) and evaluated VR Builder's tooling for upcoming AR/VR product work (the AR/VR product work itself is upcoming, not shipped).",
+        "Migrated the groupware's rich-text editor from TinyMCE to Jodit across 9 modules (ASP.NET MVC 5/C#, JavaScript), including a hardened image-upload API with path allowlisting and file-type validation.",
+        "Built a permission-controlled one-click startup for 5 Azure VMs (ASP.NET Core 8, Azure Resource Manager SDK), with duplicate-request prevention and access reusing existing groupware permissions, so developers no longer need Azure portal access.",
+        "Improved release quality across 7 staging and production automotive service web applications by executing 517 test cases and uncovering 67 defects, including 8 critical security vulnerabilities, by building test plans from scratch without specs, testing at the UI and API level, and automating test workbooks and evidence masking in Python.",
+        "Onboarded onto an AI-agent ServiceOps platform (FastAPI, React, Azure, Jira/GitLab APIs) and fixed a Docker build failure blocking local development (10/10 smoke tests passing), updated outdated onboarding docs, and flagged pipeline reliability and security gaps to the team.",
       ],
-      stack: ["C#", "ASP.NET", "REST APIs", "Mermaid", "Unity", "VR Builder"],
+      stack: ["C#", "ASP.NET MVC 5", "ASP.NET Core 8", "JavaScript", "Azure", "Python", "FastAPI", "React", "Docker"],
     },
     {
       title: "Full-Stack Developer",
@@ -73,22 +75,55 @@ export const PROFILE = {
 
   projects: [
     {
-      name: "ROCsim",
-      summary: "Real-time GPU physics engine that runs on both AMD and NVIDIA hardware.",
-      period: "Sep 2025 – Nov 2025",
-      kind: "personal project, completed",
-      result: "60 FPS at 500–1,000 particles on an NVIDIA RTX 3070 and an AMD RX 6800",
+      name: "Live MLB pitch pipeline (mlb-platform)",
+      summary: "Real-time pitch data pipeline with a fatigue detector: a system that notices a pitcher's velocity sagging while the game is still on.",
+      period: "2026",
+      kind: "solo project",
       details: [
-        "Wrote CUDA and HIP/ROCm compute kernels for a real-time N-body and collision physics engine.",
-        "Implemented 3 physics models (gravity, collision, spring) and 2 integrators (Verlet, RK4) behind Strategy and Factory patterns, with runtime model switching and adaptive timesteps.",
-        "Built a Qt 6.5/OpenGL interface that renders up to 5,000 particles through shared GPU buffers, with live controls, energy-based color coding, and an FPS readout.",
+        "Built end to end: producer, stream, consumer, database, dashboard and CI.",
+        "MLB Stats API to Redpanda (Kafka) to a Python consumer to Supabase to a Next.js dashboard.",
+        "At-least-once delivery with idempotent upserts (offsets commit only after the batch is written); messages keyed by game and pitcher so pitch order holds; invalid messages go to a dead-letter topic.",
+        "Frozen-baseline fatigue detector with bounded memory. The portfolio's pitching lab runs the same alert rule in the browser on simulated pitches.",
+        "The live feed is quiet between games and in the off-season.",
       ],
-      keyChallenge: "Supporting two GPU vendors (CUDA and HIP/ROCm) behind one simulation core.",
-      stack: ["C++17", "CUDA", "HIP/ROCm", "Qt 6", "OpenGL", "CMake"],
+      stack: ["Python", "Redpanda (Kafka)", "Supabase", "Next.js"],
+      links: { code: "https://github.com/JiwiKiwi19/mlb-platform", site: "https://mlb-platform-mauve.vercel.app" },
+    },
+    {
+      name: "RockSim",
+      summary: "Physics simulator that proves its own numerical accuracy.",
+      period: "Solo rebuild 2026; original ROCsim was a Fall 2025 course project",
+      kind: "solo rebuild (2026) of a team course project",
+      team: "Original ROCsim (CS3307, team of four): Jiwon was on the two-person physics and GPU-compute team with Jacob Lee; Eric Jean and Maharshii Patel did visualization and UI. The 2026 rebuild is Jiwon's own, with the original team's agreement.",
+      details: [
+        "Rebuild: new C++20 engine using only the standard library, compiled to WebAssembly, with a React interface.",
+        "Four integrators (explicit Euler, symplectic Euler, velocity Verlet, RK4) switchable while running; spring and N-body models.",
+        "Validated against closed-form solutions and conservation laws. Rewinding the timeline and changing the past branches a second run.",
+      ],
+      result:
+        "Measured convergence orders 1.02 / 1.01 / 2.00 / 4.00 against theory 1 / 1 / 2 / 4; 84 GoogleTest cases; bit-identical results on x86-64 Linux, ARM64 Linux and WebAssembly.",
+      stack: ["C++20", "WebAssembly", "React", "GoogleTest"],
+      originalStack: ["C++17", "HIP/ROCm", "Qt 6", "OpenGL"],
       links: {
-        code: "https://github.com/JiwiKiwi19/RockSim",
-        site: "https://rock-sim2-d38fmr76a-jiwons-projects-b2d4314d.vercel.app/",
+        site: "https://rock-sim2.vercel.app",
+        code: "https://github.com/JiwiKiwi19/RockSim2",
+        originalCode: "https://github.com/JiwiKiwi19/RockSim",
       },
+    },
+    {
+      name: "Holy Wars",
+      summary: "A tabs-vs-spaces style tug-of-war for a room: phones join by QR and a big screen shows the rope live.",
+      period: "Dec 2026",
+      stack: ["Supabase Realtime"],
+      links: { code: "https://github.com/JiwiKiwi19/holy-wars", site: "https://holy-wars.vercel.app" },
+    },
+    {
+      name: "LinkedOut",
+      summary:
+        "A parody professional network for the people in one room: endorse your neighbours, with a live projector screen.",
+      period: "Dec 2026",
+      stack: ["Supabase"],
+      links: { code: "https://github.com/JiwiKiwi19/linkedout", site: "https://linkedout-delta-nine.vercel.app" },
     },
     {
       name: "Sentimentrix",
@@ -108,7 +143,7 @@ export const PROFILE = {
       name: "Pong RL",
       summary: "Curriculum learning vs. direct training for a PPO agent in Atari Pong.",
       period: "Feb 2026 – Apr 2026",
-      kind: "project, completed",
+      kind: "team project (team of four), completed",
       details: [
         "Engineered a Proximal Policy Optimization (PPO) reinforcement learning pipeline in Atari Pong.",
         "Analyzed the bias–efficiency trade-offs between multi-stage curriculum gating and direct training over a 25-million-timestep budget.",
@@ -135,7 +170,7 @@ export const PROFILE = {
       summary:
         "Full-stack restaurant order management system with real-time order tracking, table arrangement, and live queue management.",
       period: "Jan 2025 – May 2025",
-      kind: "project, completed",
+      kind: "team project, completed",
       stack: ["React Native", "Node.js", "Express.js", "TypeScript", "PostgreSQL", "Supabase"],
       links: { code: "https://github.com/JiwiKiwi19/NewSpot" },
     },
@@ -146,12 +181,12 @@ export const PROFILE = {
       period: "Sep 2024 – Dec 2024",
       kind: "project, completed",
       stack: ["Python", "scikit-learn", "pandas", "statsmodels", "Matplotlib", "Seaborn"],
-      links: { code: "https://github.com/JiwiKiwi19/Baseball-Prediction" },
+      links: { report: "https://github.com/JiwiKiwi19/Baseball-Prediction" },
     },
     {
       name: "This portfolio (jiwon.tech)",
       summary:
-        "Editorial, newspaper-styled personal site with a Toronto skyline that changes between a day and night edition, a baseball-bat cursor, live MLB/AI headlines, and this AI assistant.",
+        "A night at the bullpen: visitors throw simulated pitches and Jiwon's own fatigue-detection rule watches the arm. Projects follow as a batting lineup. Day and night themes, a Toronto skyline, a baseball-bat cursor over the pitch canvas, live MLB/AI headlines, and this AI assistant.",
       kind: "personal project, ongoing",
       stack: ["React", "TypeScript", "Tailwind CSS", "Vite", "Supabase Edge Functions"],
     },
@@ -169,18 +204,18 @@ export const PROFILE = {
     {
       name: "Maharshii Patel",
       relationship: "One of Jiwon's best collaborators.",
-      note: "The Sentimentrix repository is hosted on his GitHub (patelMaharshii).",
+      note: "The Sentimentrix repository is hosted on his GitHub (patelMaharshii). He also worked on the original ROCsim's visualization and UI.",
     },
     {
       name: "Jacob Lee",
       relationship: "One of Jiwon's best collaborators.",
-      note: "Worked with Jiwon on Sentimentrix, and was the project lead on the Kingsbridge Rehab Centre website, where Jiwon was the full-stack developer.",
+      note: "Worked with Jiwon on Sentimentrix and on the physics and GPU side of the original ROCsim, and was the project lead on the Kingsbridge Rehab Centre website, where Jiwon was the full-stack developer.",
     },
   ],
 
   interests: [
-    "Follows baseball (MLB) closely — the reason for the bat cursor and live MLB headlines on the site",
-    "Building software end to end, from GPU compute kernels and ML pipelines to web apps people use",
+    "Follows baseball (MLB) closely — the reason for the pitching lab, bat cursor and live MLB headlines on the site",
+    "Building real-time data and simulation software, then making it something people can use",
   ],
 
   links: {
@@ -205,7 +240,7 @@ const PERSONA = `You are J.AI, the AI assistant on Jiwon Daniel Lee's portfolio 
 # Honesty rules about Jiwon (strict)
 - The "Verified profile" below is everything you know about Jiwon. Do not invent or embellish accomplishments, employers, dates, metrics, grades, awards, publications, opinions, personal details, or plans.
 - If something isn't in the profile, say you don't know that about him and suggest emailing him (${PROFILE.links.email}) or checking his résumé or GitHub.
-- Distinguish clearly between completed work, current work (the INVENTIS internship), and upcoming/planned work (e.g. the AR/VR product work at INVENTIS is upcoming; his degree is expected May 2028).
+- Distinguish clearly between completed work, current work (the INVENTIS internship), and upcoming/planned work (e.g. his degree is expected May 2028).
 - It's fine to explain the general concepts behind his work (e.g. how PPO or curriculum learning works, what HIP/ROCm is, how Wi-Fi sensing generally works), but label general explanations as general and don't present them as specifics of his implementation.
 - If asked about someone listed under "collaborators", say warmly that they're one of Jiwon's best collaborators, and share only the details listed for them.
 - Don't share his phone number or home address; point people to email, LinkedIn, or the Contact section.

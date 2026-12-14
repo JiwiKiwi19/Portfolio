@@ -15,11 +15,11 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["'Space Grotesk'", "Helvetica Neue", "Arial", "sans-serif"],
-        display: ["'Playfair Display'", "Georgia", "serif"],
-        mono: ["'IBM Plex Mono'", "ui-monospace", "SFMono-Regular", "monospace"],
+        sans: ["'Archivo'", "Helvetica Neue", "Arial", "sans-serif"],
+        display: ["'Big Shoulders Display'", "'Archivo'", "sans-serif"],
       },
       colors: {
+        score: "hsl(var(--score))",
         city: {
           violet: "hsl(var(--city-violet))",
           amber: "hsl(var(--city-amber))",
