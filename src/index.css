@@ -7,162 +7,209 @@ All colors MUST be HSL.
 */
 
 @layer base {
-  /* ===== Day — cream editorial (V5 body) ===== */
   :root {
-    --background: 43 37% 89%;       /* #ede7d8 paper */
-    --foreground: 29 24% 8%;        /* #1a1510 ink */
-
-    --card: 40 30% 93%;
-    --card-foreground: 29 24% 8%;
-
-    --popover: 40 30% 93%;
-    --popover-foreground: 29 24% 8%;
-
-    --primary: 145 36% 17%;         /* #1b3a28 forest green */
-    --primary-foreground: 40 41% 91%; /* #f2ece0 cream */
-
-    --secondary: 42 22% 83%;
-    --secondary-foreground: 29 24% 8%;
-
-    --muted: 42 20% 85%;
-    --muted-foreground: 27 11% 38%;
-
-    --accent: 36 90% 40%;           /* #c47a0a amber */
-    --accent-foreground: 40 41% 91%;
-
-    --destructive: 0 72% 45%;
+    /* Day game: chalk ground, navy ink */
+    --background: 210 33% 97%;
+    --foreground: 222 62% 15%;
+    --card: 210 40% 99%;
+    --card-foreground: 222 62% 15%;
+    --popover: 210 40% 99%;
+    --popover-foreground: 222 62% 15%;
+    --primary: 14 75% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 216 36% 91%;
+    --secondary-foreground: 222 62% 15%;
+    --muted: 216 34% 93%;
+    --muted-foreground: 220 22% 36%;
+    --accent: 14 75% 42%;
+    --accent-foreground: 0 0% 100%;
+    --border: 218 28% 82%;
+    --input: 218 26% 70%;
+    --ring: 222 66% 38%;
+    --sidebar-background: 210 40% 99%;
+    --sidebar-foreground: 222 62% 15%;
+    --sidebar-primary: 14 75% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 216 36% 91%;
+    --sidebar-accent-foreground: 222 62% 15%;
+    --sidebar-border: 218 28% 82%;
+    --sidebar-ring: 222 66% 38%;
+    --destructive: 0 72% 42%;
     --destructive-foreground: 0 0% 100%;
+    --radius: 0.25rem;
+    --score: 222 66% 30%;
 
-    --border: 36 18% 78%;
-    --input: 36 18% 75%;
-    --ring: 145 36% 17%;
+    --city-violet: 222 66% 38%;
+    --city-amber: 38 92% 46%;
+    --city-beacon: 14 75% 42%;
+    --glow-a: 222 80% 60%;
+    --glow-b: 14 80% 55%;
 
-    --radius: 0.125rem;
+    --shadow-card: 0 2px 4px hsl(222 60% 15% / 0.06), 0 18px 36px -22px hsl(222 60% 15% / 0.35);
+    --transition-smooth: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
-    --city-violet: 145 36% 17%;
-    --city-amber: 36 90% 40%;
-    --city-beacon: 36 90% 40%;
+    /* Pitch lab field (always under lights) */
+    --field-sky: 222 72% 10%;
+    --field-wall: 222 56% 23%;
+    --field-grass: 156 34% 21%;
+    --field-grass-alt: 156 34% 24%;
+    --field-dirt: 18 46% 34%;
+    --field-chalk: 210 30% 96%;
+    --field-figure: 222 45% 7%;
+    --field-uniform: 214 28% 82%;
+    --field-accent: 222 62% 36%;
+    --field-skin: 27 52% 64%;
+    --field-leather: 24 58% 34%;
+    --field-slider: 196 90% 66%;
+    --slot: 222 72% 7%;
+    --plate: 222 52% 15%;
 
-    --glow-a: 36 90% 40%;
-    --glow-b: 145 36% 30%;
-
-    --shadow-elegant: 0 16px 40px -20px hsl(145 36% 17% / 0.25);
-    --shadow-card: 0 1px 2px hsl(29 24% 8% / 0.05), 0 14px 32px -20px hsl(29 24% 8% / 0.12);
-
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-    --sidebar-background: 40 30% 93%;
-    --sidebar-foreground: 29 24% 8%;
-    --sidebar-primary: 145 36% 17%;
-    --sidebar-primary-foreground: 40 41% 91%;
-    --sidebar-accent: 42 22% 83%;
-    --sidebar-accent-foreground: 29 24% 8%;
-    --sidebar-border: 36 18% 78%;
-    --sidebar-ring: 145 36% 17%;
-
-    /* Skyline — day: forest palette */
-    --sky-haze-mid: hsl(145 20% 72% / 0.7);
-    --sky-haze-end: hsl(145 18% 68%);
-    --sky-glow-1: hsl(36 90% 60% / 0.22);
-    --sky-glow-2: hsl(145 36% 40% / 0.1);
-    --sky-far: hsl(145 15% 65%);
-    --sky-near: hsl(145 20% 45%);
+    /* Skyline: day, chalk and cobalt */
+    --sky-haze-mid: hsl(214 45% 82% / 0.7);
+    --sky-haze-end: hsl(214 42% 78%);
+    --sky-glow-1: hsl(38 92% 62% / 0.2);
+    --sky-glow-2: hsl(222 66% 50% / 0.1);
+    --sky-far: hsl(216 34% 70%);
+    --sky-near: hsl(220 42% 46%);
     --sky-rim: hsl(0 0% 100% / 0.45);
-    --sky-tower-edge: hsl(145 12% 50%);
-    --sky-tower-mid: hsl(145 10% 72%);
-    --sky-pod: hsl(145 14% 52%);
-    --sky-mast: hsl(145 10% 44%);
+    --sky-tower-edge: hsl(220 30% 50%);
+    --sky-tower-mid: hsl(216 30% 74%);
+    --sky-pod: hsl(220 34% 52%);
+    --sky-mast: hsl(220 30% 42%);
     --sky-pod-ring-opacity: 0.45;
-    --sky-dome: hsl(145 12% 82%);
-    --sky-dome-base: hsl(145 14% 50%);
-    --sky-dome-rib: hsl(145 20% 32% / 0.2);
+    --sky-dome: hsl(214 34% 86%);
+    --sky-dome-base: hsl(220 34% 52%);
+    --sky-dome-rib: hsl(222 50% 32% / 0.2);
     --sky-stadium-opacity: 0;
-    --sky-win-warm: hsl(36 70% 78%);
-    --sky-win-cool: hsl(145 30% 80%);
+    --sky-win-warm: hsl(42 90% 76%);
+    --sky-win-cool: hsl(214 60% 84%);
     --sky-win-opacity: 0.5;
-    --sky-lake-top: hsl(145 18% 54%);
-    --sky-lake-bottom: hsl(145 16% 74%);
+    --sky-lake-top: hsl(218 40% 56%);
+    --sky-lake-bottom: hsl(214 40% 78%);
     --sky-reflect-opacity: 0.18;
     --sky-wave: hsl(0 0% 100% / 0.45);
-    --sky-shore: hsl(43 30% 90% / 0.6);
+    --sky-shore: hsl(210 33% 94% / 0.6);
     --sky-shore-opacity: 0;
   }
 
-  /* ===== Night — forest green (V5 hero) ===== */
   .dark {
-    --background: 143 40% 13%;     /* #142e1e deep forest */
-    --foreground: 40 41% 91%;      /* #f2ece0 cream */
+    /* Night game: deep cobalt, chalk, warning-track clay */
+    --background: 222 68% 15%;
+    --foreground: 210 30% 96%;
+    --card: 222 60% 20%;
+    --card-foreground: 210 30% 96%;
+    --popover: 222 60% 20%;
+    --popover-foreground: 210 30% 96%;
+    --primary: 16 82% 56%;
+    --primary-foreground: 222 72% 9%;
+    --secondary: 222 52% 27%;
+    --secondary-foreground: 210 30% 96%;
+    --muted: 222 54% 23%;
+    --muted-foreground: 216 32% 76%;
+    --accent: 46 95% 60%;
+    --accent-foreground: 222 72% 9%;
+    --border: 220 42% 32%;
+    --input: 220 38% 40%;
+    --ring: 46 95% 60%;
+    --sidebar-background: 222 60% 20%;
+    --sidebar-foreground: 210 30% 96%;
+    --sidebar-primary: 16 82% 56%;
+    --sidebar-primary-foreground: 222 72% 9%;
+    --sidebar-accent: 222 52% 27%;
+    --sidebar-accent-foreground: 210 30% 96%;
+    --sidebar-border: 220 42% 32%;
+    --sidebar-ring: 46 95% 60%;
+    --destructive: 0 80% 66%;
+    --destructive-foreground: 222 72% 9%;
+    --score: 46 95% 60%;
+    --city-violet: 218 85% 74%;
+    --city-amber: 46 95% 60%;
+    --city-beacon: 46 95% 60%;
+    --glow-a: 218 90% 60%;
+    --glow-b: 16 82% 56%;
+    --shadow-card: 0 2px 4px hsl(222 80% 5% / 0.3), 0 22px 40px -24px hsl(222 80% 4% / 0.85);
 
-    --card: 143 36% 16%;
-    --card-foreground: 40 41% 91%;
-
-    --popover: 143 36% 16%;
-    --popover-foreground: 40 41% 91%;
-
-    --primary: 36 90% 40%;         /* #c47a0a amber */
-    --primary-foreground: 143 40% 13%;
-
-    --secondary: 144 35% 22%;      /* #254d35 mid green */
-    --secondary-foreground: 40 41% 91%;
-
-    --muted: 144 32% 18%;
-    --muted-foreground: 40 25% 62%;
-
-    --accent: 36 90% 40%;
-    --accent-foreground: 143 40% 13%;
-
-    --destructive: 0 72% 45%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 143 20% 24%;
-    --input: 143 20% 27%;
-    --ring: 36 90% 40%;
-
-    --city-violet: 36 70% 65%;
-    --city-amber: 36 90% 50%;
-    --city-beacon: 36 90% 50%;
-
-    --glow-a: 36 90% 50%;
-    --glow-b: 145 50% 35%;
-
-    --shadow-elegant: 0 18px 50px -20px hsl(36 90% 40% / 0.2);
-    --shadow-card: 0 1px 0 hsl(0 0% 100% / 0.03) inset, 0 20px 40px -28px hsl(143 50% 5% / 0.9);
-
-    --sidebar-background: 143 36% 16%;
-    --sidebar-foreground: 40 41% 91%;
-    --sidebar-primary: 36 90% 40%;
-    --sidebar-primary-foreground: 143 40% 13%;
-    --sidebar-accent: 144 35% 22%;
-    --sidebar-accent-foreground: 40 41% 91%;
-    --sidebar-border: 143 20% 24%;
-    --sidebar-ring: 36 90% 40%;
-
-    /* Skyline — night: forest green into amber */
-    --sky-haze-mid: hsl(143 35% 10% / 0.9);
-    --sky-haze-end: hsl(143 38% 8%);
-    --sky-glow-1: hsl(36 90% 40% / 0.22);
-    --sky-glow-2: hsl(143 36% 20% / 0.1);
-    --sky-far: hsl(143 30% 10%);
-    --sky-near: hsl(143 38% 7%);
-    --sky-rim: hsl(36 90% 60% / 0.14);
-    --sky-tower-edge: hsl(143 32% 9%);
-    --sky-tower-mid: hsl(143 28% 15%);
-    --sky-pod: hsl(143 28% 14%);
-    --sky-mast: hsl(143 24% 20%);
+    /* Skyline: night */
+    --sky-haze-mid: hsl(222 66% 12% / 0.9);
+    --sky-haze-end: hsl(222 70% 10%);
+    --sky-glow-1: hsl(218 90% 55% / 0.22);
+    --sky-glow-2: hsl(222 60% 25% / 0.1);
+    --sky-far: hsl(222 58% 12%);
+    --sky-near: hsl(222 68% 8%);
+    --sky-rim: hsl(46 95% 65% / 0.14);
+    --sky-tower-edge: hsl(222 60% 10%);
+    --sky-tower-mid: hsl(222 48% 19%);
+    --sky-pod: hsl(222 48% 18%);
+    --sky-mast: hsl(220 36% 28%);
     --sky-pod-ring-opacity: 0.85;
-    --sky-dome: hsl(143 30% 12%);
-    --sky-dome-base: hsl(143 36% 8%);
-    --sky-dome-rib: hsl(36 90% 60% / 0.14);
+    --sky-dome: hsl(222 54% 15%);
+    --sky-dome-base: hsl(222 64% 9%);
+    --sky-dome-rib: hsl(46 95% 65% / 0.14);
     --sky-stadium-opacity: 0.5;
-    --sky-win-warm: hsl(36 85% 60%);
-    --sky-win-cool: hsl(145 60% 55%);
+    --sky-win-warm: hsl(46 95% 62%);
+    --sky-win-cool: hsl(212 90% 68%);
     --sky-win-opacity: 0.8;
-    --sky-lake-top: hsl(143 38% 8%);
-    --sky-lake-bottom: hsl(143 40% 5%);
+    --sky-lake-top: hsl(222 66% 9%);
+    --sky-lake-bottom: hsl(222 72% 6%);
     --sky-reflect-opacity: 0.24;
-    --sky-wave: hsl(36 90% 60% / 0.07);
-    --sky-shore: hsl(36 80% 65%);
+    --sky-wave: hsl(46 95% 65% / 0.07);
+    --sky-shore: hsl(40 85% 66%);
     --sky-shore-opacity: 0.6;
+  }
+
+  /* Scoreboard surfaces (nav and hero) are cobalt in both themes. */
+  .board {
+    --background: 222 68% 15%;
+    --foreground: 210 30% 96%;
+    --card: 222 60% 20%;
+    --card-foreground: 210 30% 96%;
+    --popover: 222 60% 20%;
+    --popover-foreground: 210 30% 96%;
+    --primary: 16 82% 56%;
+    --primary-foreground: 222 72% 9%;
+    --secondary: 222 52% 27%;
+    --secondary-foreground: 210 30% 96%;
+    --muted: 222 54% 23%;
+    --muted-foreground: 216 32% 76%;
+    --accent: 46 95% 60%;
+    --accent-foreground: 222 72% 9%;
+    --border: 220 42% 32%;
+    --input: 220 38% 40%;
+    --ring: 46 95% 60%;
+    --sidebar-background: 222 60% 20%;
+    --sidebar-foreground: 210 30% 96%;
+    --sidebar-primary: 16 82% 56%;
+    --sidebar-primary-foreground: 222 72% 9%;
+    --sidebar-accent: 222 52% 27%;
+    --sidebar-accent-foreground: 210 30% 96%;
+    --sidebar-border: 220 42% 32%;
+    --sidebar-ring: 46 95% 60%;
+    --destructive: 0 80% 66%;
+    --destructive-foreground: 222 72% 9%;
+    --score: 46 95% 60%;
+    --city-violet: 218 85% 74%;
+    --city-amber: 46 95% 60%;
+    --city-beacon: 46 95% 60%;
+    --glow-a: 218 90% 60%;
+    --glow-b: 16 82% 56%;
+    --shadow-card: 0 2px 4px hsl(222 80% 5% / 0.3), 0 22px 40px -24px hsl(222 80% 4% / 0.85);
+  }
+
+  /* Day game cobalt is lit a step brighter than the night one. */
+  :root:not(.dark) .board {
+    --background: 222 66% 25%;
+    --card: 222 60% 30%;
+    --popover: 222 60% 30%;
+    --secondary: 222 52% 37%;
+    --muted: 222 56% 33%;
+    --muted-foreground: 214 46% 86%;
+    --border: 219 46% 43%;
+    --input: 219 44% 52%;
+  }
+
+  .board {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
   }
 }
 
@@ -183,12 +230,27 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-feature-settings: "ss01", "kern";
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* The display face has no italic; keep emphasis upright instead of faux-slanted. */
+  .font-display em {
+    font-style: normal;
   }
 
   ::selection {
-    background: hsl(var(--primary) / 0.3);
-    color: hsl(var(--foreground));
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  input,
+  textarea {
+    caret-color: hsl(var(--primary));
   }
 
   :focus-visible {
@@ -196,147 +258,81 @@ All colors MUST be HSL.
     outline-offset: 3px;
     border-radius: 2px;
   }
+
+  * {
+    scrollbar-color: hsl(var(--input)) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--input));
+    border-radius: 4px;
+  }
 }
 
 @layer components {
-  /* Small-caps dateline / label text — Space Grotesk uppercase */
+  /* Small label text (chat, news, contact) */
   .slug {
-    @apply font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground;
+    @apply font-sans text-[12px] font-bold text-muted-foreground;
   }
 
-  /* A single lit element — the site's marker for "current" / "active" */
+  /* A single lit element: the marker for "current" / "active" */
   .lit {
-    @apply inline-block h-[6px] w-[5px] shrink-0 bg-primary;
-    box-shadow: 0 0 8px hsl(var(--primary) / 0.5);
+    @apply inline-block h-[6px] w-[6px] shrink-0 rounded-full bg-city-beacon;
   }
 
-  /* Underlined text link in the editorial style */
   .ink-link {
-    @apply underline decoration-foreground/25 decoration-1 underline-offset-[5px] transition-colors hover:text-primary hover:decoration-primary;
+    @apply underline decoration-foreground/30 decoration-1 underline-offset-[5px] transition-colors hover:text-primary hover:decoration-primary;
   }
 
-  /* Plain-text technology list: "C# / ASP.NET / REST APIs" */
   .stack-line {
-    @apply font-sans text-[12px] font-light leading-relaxed text-muted-foreground;
+    @apply font-sans text-[13px] leading-relaxed text-muted-foreground;
   }
 
-  /* V5 portrait frame */
-  .portrait-frame {
-    position: relative;
-    flex: 1;
-    overflow: hidden;
+  /* Buttons: primary is warning-track clay, secondary is a ruled slat. */
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-primary px-5 text-sm font-bold text-primary-foreground transition-[filter,transform] hover:brightness-110 active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
   }
-  .portrait-frame::before {
-    content: '';
-    position: absolute;
-    inset: -8px;
-    border: 1.5px solid rgba(242,236,224,.18);
-    pointer-events: none;
-    z-index: 2;
-  }
-  .portrait-frame img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: left top;
-    transform: scale(1.2);
-    transform-origin: left top;
-    filter: grayscale(1) brightness(0.68) contrast(1.18);
-  }
-  /* Alpenglow overlay — warm rose from upper corner, screen blend */
-  .portrait-frame::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      148deg,
-      rgba(195, 90, 72, 0.52) 0%,
-      rgba(160, 60, 95, 0.28) 48%,
-      rgba(80, 30, 55, 0.08) 80%,
-      transparent 100%
-    );
-    mix-blend-mode: screen;
-    z-index: 1;
-    pointer-events: none;
-  }
-  .portrait-label {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 3;
-    padding: 48px 20px 18px;
-    background: linear-gradient(to top, rgba(20,46,30,.85) 0%, transparent 100%);
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .portrait-label span {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: rgba(242,236,224,.55);
-  }
-  .portrait-label strong {
-    font-family: 'Playfair Display', serif;
-    font-size: 15px;
-    font-weight: 700;
-    color: rgba(242,236,224,.9);
-    letter-spacing: -.01em;
+  .btn-line {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-input px-4 text-sm font-bold text-foreground transition-colors hover:border-foreground hover:bg-secondary active:translate-y-px;
   }
 
-  /* V5 echo type */
-  .echo-line {
-    display: block;
-    font-family: 'Playfair Display', serif;
-    font-weight: 900;
-    font-size: clamp(4rem, 13vw, 10rem);
-    letter-spacing: -0.04em;
-    line-height: 0.82;
+  /* Manual scoreboard: painted labels, recessed slots, hung number plates */
+  .painted {
+    @apply mb-1 border-b border-foreground/40 pb-0.5 text-xs font-bold text-foreground;
   }
-  .e-ghost-2 {
-    -webkit-text-stroke: 1px rgba(242,236,224,.1);
-    color: transparent;
-    transform: translateX(2.2em);
-    margin-top: -0.82em;
+  .slot {
+    @apply flex w-fit min-w-full gap-0.5 rounded-sm p-1;
+    background: hsl(var(--slot));
+    box-shadow: inset 0 3px 6px hsl(222 80% 2% / 0.7);
   }
-  .e-ghost-1 {
-    -webkit-text-stroke: 1.5px rgba(242,236,224,.22);
-    color: transparent;
-    transform: translateX(1.1em);
-    margin-top: -0.82em;
+  .plate {
+    @apply inline-flex items-center justify-center rounded-sm px-0.5 font-display font-black tabular-nums leading-none text-score;
+    background: hsl(var(--plate));
+    box-shadow: 0 2px 3px hsl(222 80% 2% / 0.6);
+    transform-origin: top;
   }
-  .e-solid {
-    color: #f2ece0;
-    position: relative;
-    z-index: 2;
+  @media (prefers-reduced-motion: no-preference) {
+    .plate {
+      animation: plate-drop 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
   }
-  .echo-group .echo-line:first-child {
-    margin-top: 0;
-  }
-
-  /* Scroll reveal (see components/Reveal.tsx) */
-  .reveal {
-    opacity: 0;
-    transform: translateY(16px);
-    transition:
-      opacity 0.7s ease,
-      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  @keyframes plate-drop {
+    from {
+      transform: perspective(200px) rotateX(-95deg);
+    }
+    to {
+      transform: perspective(200px) rotateX(0);
+    }
   }
 
-  .reveal.is-visible {
-    opacity: 1;
-    transform: none;
+  /* Transparent image cursor first: macOS browsers don't always honour `cursor: none`. */
+  .bat-zone {
+    cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=") 0 0, none !important;
   }
-}
-
-/* V5 status dot breathe */
-@keyframes breathe {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: .35; transform: scale(.6); }
 }
 
 /* Skyline lights */
@@ -424,15 +420,6 @@ All colors MUST be HSL.
   animation: toggle-burst 0.6s ease-out forwards;
 }
 
-/* Marquee for news ticker */
-@keyframes marquee {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-.animate-marquee {
-  animation: marquee 35s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -446,10 +433,6 @@ All colors MUST be HSL.
     transition-duration: 0.01ms !important;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 /* ===== Western Webring widget restyle ===== */
@@ -459,7 +442,7 @@ All colors MUST be HSL.
   align-items: center;
   justify-content: flex-start;
   gap: 0.5rem;
-  font-family: 'Instrument Sans', sans-serif !important;
+  font-family: 'Archivo', sans-serif !important;
   color: hsl(var(--foreground)) !important;
   background: transparent !important;
   border: none !important;
@@ -467,7 +450,7 @@ All colors MUST be HSL.
   margin: 0 !important;
 }
 .webring-mount #western-webring * {
-  font-family: 'Instrument Sans', sans-serif !important;
+  font-family: 'Archivo', sans-serif !important;
 }
 .webring-mount #western-webring a {
   display: inline-flex !important;
@@ -476,7 +459,7 @@ All colors MUST be HSL.
   min-width: 2.5rem;
   padding: 0.5rem 0.95rem !important;
   border-radius: 2px !important;
-  font-family: 'IBM Plex Mono', monospace !important;
+  font-family: 'Archivo', sans-serif !important;
   font-size: 0.75rem !important;
   font-weight: 500 !important;
   letter-spacing: 0.04em;
@@ -500,16 +483,9 @@ All colors MUST be HSL.
   padding: 0 0.4rem;
 }
 
-/* Hide the native cursor while BatCursor is shown. macOS browsers don't always
-   honor `cursor: none`, so a transparent 1x1 image cursor comes first. */
-html.bat-cursor-active,
-html.bat-cursor-active * {
-  cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=") 0 0, none !important;
-}
-
 /* Messages and logo the webring script renders into the mount */
 .webring-mount .webring-widget-error {
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'Archivo', sans-serif;
   font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: hsl(var(--muted-foreground));
@@ -545,19 +521,19 @@ html.bat-cursor-active * {
    Built on the site tokens: the avatar is a lit-window tile from the skyline,
    the panel glows with the same ambient light as the hero (--glow-a / --glow-b). */
 :root {
-  --jai-tile: 226 45% 9%;
-  --jai-window: 38 95% 64%;
-  --jai-window-off: 226 30% 22%;
-  --jai-aura-opacity: 0.16;
-  --jai-user-bg: 199 70% 94%;
-  --jai-user-fg: 224 45% 14%;
+  --jai-tile: 222 70% 12%;
+  --jai-window: 46 95% 60%;
+  --jai-window-off: 222 40% 30%;
+  --jai-aura-opacity: 0.12;
+  --jai-user-bg: 216 60% 92%;
+  --jai-user-fg: 222 62% 15%;
 }
 .dark {
-  --jai-tile: 226 50% 6%;
-  --jai-window-off: 226 30% 18%;
+  --jai-tile: 222 72% 8%;
+  --jai-window-off: 222 40% 22%;
   --jai-aura-opacity: 0.2;
-  --jai-user-bg: 225 32% 13%;
-  --jai-user-fg: 40 30% 93%;
+  --jai-user-bg: 222 52% 27%;
+  --jai-user-fg: 210 30% 96%;
 }
 
 /* Ambient light behind the panel */

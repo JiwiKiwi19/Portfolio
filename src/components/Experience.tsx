@@ -1,5 +1,4 @@
 import { ArrowUpRight } from "lucide-react";
-import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 
 type Role = {
@@ -21,10 +20,12 @@ const roles: Role[] = [
     period: "Sep 2026 – Feb 2027",
     current: true,
     responsibilities: [
-      "Traced 36 REST API flows across the multi-layer C#/ASP.NET backend of a dealer management SaaS platform, and documented each as a Mermaid sequence diagram to map end-to-end request flow for the team.",
-      "Configured a Unity development environment (Unity Hub, VR Builder) and evaluated VR Builder's tooling for upcoming AR/VR product work.",
+      "Migrated the groupware’s rich-text editor from TinyMCE to Jodit across 9 modules (ASP.NET MVC 5/C#, JavaScript), including a hardened image-upload API with path allowlisting and file-type validation.",
+      "Built a permission-controlled one-click startup for 5 Azure VMs (ASP.NET Core 8, Azure Resource Manager SDK), with duplicate-request prevention and access reusing existing groupware permissions, so developers no longer need Azure portal access.",
+      "Improved release quality across 7 staging and production automotive service web applications by executing 517 test cases and uncovering 67 defects, including 8 critical security vulnerabilities, by building test plans from scratch without specs, testing at the UI and API level, and automating test workbooks and evidence masking in Python.",
+      "Onboarded onto an AI-agent ServiceOps platform (FastAPI, React, Azure, Jira/GitLab APIs) and fixed a Docker build failure blocking local development (10/10 smoke tests passing), updated outdated onboarding docs, and flagged pipeline reliability and security gaps to the team.",
     ],
-    stack: ["C#", "ASP.NET", "REST APIs", "Mermaid", "Unity", "VR Builder"],
+    stack: ["C#", "ASP.NET MVC 5", "ASP.NET Core 8", "JavaScript", "Azure", "Python", "FastAPI", "React", "Docker"],
   },
   {
     title: "Full-Stack Developer",
@@ -60,116 +61,68 @@ const otherRoles = [
 ];
 
 // A ledger: dates in the left gutter, the role on the right, hairline rules between entries.
-const Experience = () => {
-  return (
-    <section
-      id="experience"
-      aria-labelledby="experience-title"
-      className="relative px-4 py-16 sm:px-6 md:py-20"
-    >
-      <div className="mx-auto max-w-7xl">
-        <SectionHeading
-          id="experience-title"
-          index="02"
-          eyebrow="Experience"
-          title={
-            <>
-              Professional <em>experience.</em>
-            </>
-          }
-          description="Industry software roles. Academic, team, and personal projects are listed separately below."
-        />
+const Experience = () => (
+  <section id="experience" aria-labelledby="experience-title" className="relative px-4 py-16 sm:px-6 md:py-20">
+    <div className="mx-auto max-w-7xl">
+      <SectionHeading id="experience-title" title="Experience" />
 
-        <ol className="border-b border-border">
-          {roles.map((role, index) => (
-            <Reveal
-              as="li"
-              key={role.company}
-              delay={index * 100}
-              className="grid gap-4 border-t border-border py-10 md:grid-cols-12 md:gap-8 md:py-12"
-            >
-              <div className="md:col-span-3">
-                <p className="font-mono text-sm text-foreground/85">{role.period}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{role.location}</p>
-                {role.current && (
-                  <p className="slug mt-4 flex items-center gap-2.5 text-primary">
-                    <span className="lit" aria-hidden />
-                    Current
-                  </p>
+      <ol>
+        {roles.map((role) => (
+          <li key={role.company} className="grid gap-3 border-b border-border py-7 first:pt-0 md:grid-cols-12 md:gap-8">
+            <div className="text-sm md:col-span-3">
+              <p className="font-bold tabular-nums">{role.period}</p>
+              <p className="mt-1 text-muted-foreground">{role.location}</p>
+              {role.current && (
+                <p className="mt-2 flex items-center gap-2 font-bold">
+                  <span className="lit" aria-hidden />
+                  Current
+                </p>
+              )}
+            </div>
+
+            <article className="md:col-span-9">
+              <h3 className="font-display text-3xl font-extrabold leading-tight">
+                {role.title}, {role.company}
+              </h3>
+              <ul className="mt-3 max-w-[72ch] list-disc space-y-2 pl-5 marker:text-primary">
+                {role.responsibilities.map((item) => (
+                  <li key={item} className="leading-relaxed text-muted-foreground">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-3 flex flex-wrap items-baseline justify-between gap-3">
+                <p className="stack-line">{role.stack.join(" / ")}</p>
+                {role.website && (
+                  <a
+                    href={role.website.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-primary"
+                  >
+                    <span className="ink-link">Visit {role.website.label}</span>
+                    <ArrowUpRight size={16} aria-hidden />
+                  </a>
                 )}
               </div>
+            </article>
+          </li>
+        ))}
+      </ol>
 
-              <article className="md:col-span-9">
-                <h3 className="font-display text-[clamp(2rem,3.6vw,3rem)] font-normal leading-[1] text-foreground">
-                  {role.title}
-                </h3>
-                <p className="mt-2 text-lg text-foreground/90">{role.company}</p>
-
-                <ul className="mt-6 max-w-3xl space-y-3">
-                  {role.responsibilities.map((item) => (
-                    <li
-                      key={item}
-                      className="flex gap-4 leading-relaxed text-muted-foreground"
-                    >
-                      <span aria-hidden className="mt-[0.7rem] h-px w-4 shrink-0 bg-primary" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-6 flex flex-wrap items-baseline justify-between gap-4">
-                  <ul className="stack-line flex flex-wrap" aria-label="Technologies">
-                    {role.stack.map((tech, i) => (
-                      <li key={tech}>
-                        {tech}
-                        {i < role.stack.length - 1 && <span aria-hidden className="px-2 text-border">/</span>}
-                      </li>
-                    ))}
-                  </ul>
-                  {role.website && (
-                    <a
-                      href={role.website.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary"
-                    >
-                      <span className="ink-link">Visit {role.website.label}</span>
-                      <ArrowUpRight
-                        size={16}
-                        className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                      />
-                    </a>
-                  )}
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </ol>
-
-        <Reveal className="mt-16 grid gap-6 md:grid-cols-12 md:gap-8">
-          <h3 className="slug md:col-span-3">
-            Other experience
-          </h3>
-          <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 md:col-span-9">
-            {otherRoles.map((role) => (
-              <li key={role.title} className="border-t border-border pt-4">
-                <p className="font-display text-2xl leading-tight text-foreground">{role.title}</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {role.company} · {role.location}
-                </p>
-                <p className="mt-0.5 font-mono text-xs text-muted-foreground">
-                  {role.period}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {role.summary}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </div>
-    </section>
-  );
-};
+      <ul className="grid gap-x-8 md:ml-[25%] md:grid-cols-2 md:pl-6">
+        {otherRoles.map((role) => (
+          <li key={role.title} className="pt-6">
+            <h3 className="font-display text-2xl font-extrabold leading-tight">{role.title}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {role.company} · {role.location} · {role.period}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{role.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
 
 export default Experience;

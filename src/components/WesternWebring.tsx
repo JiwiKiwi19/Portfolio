@@ -86,21 +86,15 @@ const WesternWebring = () => {
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           id="live-title"
-          index="05"
-          eyebrow="Live Wire"
-          title={
-            <>
-              Off the <em>clock.</em>
-            </>
-          }
+          title="Around the league"
           description="Live MLB and AI headlines pulled from public feeds, plus the Western Webring of student portfolios."
         />
 
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
-          {/* Live News Feed — set like a wire-service desk */}
+          {/* Live news feed */}
           <div className="min-w-0 md:col-span-8">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-y-2 border-foreground py-2.5">
-              <h3 className="slug text-foreground">The late wire · MLB / AI &amp; ML</h3>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-y border-foreground py-2.5">
+              <h3 className="slug text-foreground">Headlines: MLB and AI</h3>
               <div className="slug flex items-center gap-2.5">
                 {loading ? (
                   <Loader2 className="h-3 w-3 animate-spin text-primary" aria-label="Updating" />
@@ -122,7 +116,7 @@ const WesternWebring = () => {
               role="region"
               aria-roledescription="carousel"
               aria-label="Headlines"
-              className="relative h-44 overflow-hidden border-b border-border sm:h-40"
+              className="relative h-36 overflow-hidden border-b border-border sm:h-32"
               onMouseEnter={() => setHovering(true)}
               onMouseLeave={() => setHovering(false)}
               onFocus={() => setHovering(true)}
@@ -182,7 +176,7 @@ const WesternWebring = () => {
                       <span>{h.source}</span>
                       {ago && <span className="normal-case tracking-normal">· {ago}</span>}
                     </p>
-                    <p className="flex items-start gap-3 font-display text-[1.6rem] leading-[1.1] text-foreground group-hover/item:text-primary md:text-[2.1rem]">
+                    <p className="flex items-start gap-3 font-display text-2xl font-extrabold leading-[1.1] text-foreground group-hover/item:text-primary md:text-3xl">
                       <span className="line-clamp-2">{h.title}</span>
                       <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover/item:opacity-100 group-focus-visible/item:opacity-100" />
                     </p>
@@ -212,7 +206,7 @@ const WesternWebring = () => {
                       aria-current={i === safeIndex ? "true" : undefined}
                       className={cn(
                         "h-[9px] w-[7px] transition-colors",
-                        i === safeIndex ? "bg-primary shadow-[0_0_8px_hsl(var(--primary)/0.6)]" : "bg-border hover:bg-primary/50",
+                        i === safeIndex ? "bg-primary" : "bg-border hover:bg-primary/50",
                       )}
                     />
                   ))}
@@ -228,30 +222,11 @@ const WesternWebring = () => {
                 )}
               </div>
             )}
-
-            {/* Marquee strip (decorative duplicate of the headlines above) */}
-            {headlines.length > 1 && (
-              <div aria-hidden className="mt-6 overflow-hidden border-y border-border">
-                <div
-                  className="flex animate-marquee whitespace-nowrap py-2 font-mono text-xs text-muted-foreground hover:[animation-play-state:paused]"
-                  style={paused ? { animationPlayState: "paused" } : undefined}
-                >
-                  {[...headlines, ...headlines].map((h, i) => (
-                    <span key={i} className="mx-6 inline-flex items-center gap-2">
-                      <span className={h.topic === "MLB" ? "text-city-beacon" : "text-primary"}>■</span>
-                      <span className="font-medium text-foreground">{h.topic}</span>
-                      <span className="max-w-[60ch] truncate">{h.title}</span>
-                      <span className="text-muted-foreground/60">· {h.source}</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
 
           {/* Webring */}
           <div className="min-w-0 md:col-span-4">
-            <div className="webring-card flex h-full flex-col border-t-2 border-foreground pt-2.5">
+            <div className="webring-card flex h-full flex-col border-t border-foreground pt-2.5">
               <div className="mb-5 flex items-center justify-between gap-3">
                 <h3 className="slug text-foreground">Western Webring</h3>
                 <span className="slug text-primary">
@@ -259,8 +234,8 @@ const WesternWebring = () => {
                 </span>
               </div>
 
-              <p className="font-display text-3xl leading-tight text-foreground">
-                Explore <em>student sites.</em>
+              <p className="font-display text-3xl font-extrabold leading-tight text-foreground">
+                Explore student sites
               </p>
 
               <div className="webring-mount mt-5 border-y border-dashed border-border py-5">

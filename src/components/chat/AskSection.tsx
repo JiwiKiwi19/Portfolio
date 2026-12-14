@@ -1,5 +1,4 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 
 // The chat UI (and its speech code) loads only when the section nears the viewport,
@@ -55,18 +54,12 @@ const AskSection = () => {
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           id="ask-title"
-          index="06"
-          eyebrow="Ask"
-          title={
-            <>
-              Ask my <em>AI.</em>
-            </>
-          }
+          title="Ask my AI"
           description="Questions about my work, my projects, or what I'm up to, answered in conversation. Or just chat."
         />
 
         <div className="grid gap-10 md:grid-cols-12 md:gap-8">
-          <Reveal as="div" className="order-2 md:order-1 md:col-span-3">
+          <div className="order-2 md:order-1 md:col-span-3">
             <dl className="border-t border-foreground/70">
               {notes.map(({ label, text }) => (
                 <div key={label} className="border-b border-border py-4">
@@ -75,7 +68,7 @@ const AskSection = () => {
                 </div>
               ))}
             </dl>
-          </Reveal>
+          </div>
 
           <div className="order-1 min-w-0 md:order-2 md:col-span-9">
             {load ? (

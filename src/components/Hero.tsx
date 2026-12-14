@@ -1,212 +1,48 @@
-import LiveClock from "@/components/LiveClock";
+import { FileText, Github } from "lucide-react";
+import PitchLab from "@/components/bullpen/PitchLab";
 
-const Hero = () => {
-  return (
-    <header
-      id="top"
-      className="relative overflow-hidden"
-      style={{
-        background: '#1b3a28',
-        paddingTop: '52px',
-        minHeight: '100svh',
-        display: 'grid',
-        gridTemplateColumns: 'clamp(240px,28vw,360px) 1fr',
-      }}
-    >
-      {/* Subtle horizontal texture lines */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage: 'repeating-linear-gradient(0deg,transparent,transparent 44px,rgba(242,236,224,.022) 44px,rgba(242,236,224,.022) 45px)',
-          zIndex: 0,
-        }}
-      />
-
-      {/* LEFT: portrait */}
-      <div className="relative flex flex-col" style={{ zIndex: 1 }}>
-        <div
-          className="portrait-frame"
-          style={{ margin: '36px 0 36px 44px', flex: 1 }}
+const Hero = () => (
+  <section id="top" aria-labelledby="hero-title" className="board px-4 pb-10 pt-[4.25rem] sm:px-6 sm:pt-20 lg:pb-8 lg:pt-[4.5rem]">
+    <div className="mx-auto grid min-h-[calc(100svh-7rem)] max-w-7xl content-start gap-4 sm:gap-8 lg:grid-cols-12 lg:content-center lg:items-center lg:gap-10">
+      <div className="lg:col-span-5">
+        <h1
+          id="hero-title"
+          className="flex flex-wrap items-baseline gap-x-3 font-display text-[clamp(3.5rem,9vw,6rem)] font-black leading-[0.88] tracking-[-0.01em] lg:block"
         >
-          {/* Stars */}
-          <span
-            aria-hidden
-            className="absolute text-[18px] select-none"
-            style={{ top: 20, left: 20, color: 'rgba(242,236,224,.45)', zIndex: 4 }}
-          >
-            ✦
-          </span>
-          <span
-            aria-hidden
-            className="absolute text-[18px] select-none"
-            style={{ bottom: 72, left: 16, color: 'rgba(242,236,224,.45)', zIndex: 4 }}
-          >
-            ✦
-          </span>
-          <span
-            aria-hidden
-            className="absolute text-[18px] select-none"
-            style={{ top: 16, right: 16, color: 'rgba(242,236,224,.45)', zIndex: 4 }}
-          >
-            ✦
-          </span>
-
-          <img
-            src="/portrait.jpg"
-            alt="Jiwon Lee"
-            className="absolute inset-0 h-full w-full object-cover"
-            style={{ objectPosition: 'left top' }}
-          />
-
-          <div className="portrait-label">
-            <span>Full-Stack Engineer</span>
-            <strong>Jiwon Lee</strong>
-          </div>
-        </div>
-      </div>
-
-      {/* RIGHT: echo type + meta */}
-      <div
-        className="relative flex flex-col justify-center overflow-hidden"
-        style={{ padding: '0 48px 0 36px', zIndex: 1 }}
-      >
-        {/* JIWON echo type */}
-        <div className="echo-group" aria-label="Jiwon" style={{ position: 'relative', lineHeight: 0.82 }}>
-          <span className="echo-line e-solid">JIWON</span>
-          <span className="echo-line e-ghost-1" aria-hidden>JIWON</span>
-          <span className="echo-line e-ghost-2" aria-hidden>JIWON</span>
-        </div>
-
-        {/* Lee + 이지원 */}
-        <div
-          className="flex items-baseline gap-4"
-          style={{ marginTop: 'clamp(.5rem,2vw,1.2rem)' }}
-        >
-          <span
-            className="font-display italic"
-            style={{
-              fontSize: 'clamp(2rem,6vw,4.5rem)',
-              fontWeight: 700,
-              letterSpacing: '-.02em',
-              color: 'rgba(242,236,224,.55)',
-            }}
-          >
-            Lee.
-          </span>
-          <span
-            className="font-sans font-bold uppercase"
-            style={{ fontSize: 'clamp(1rem,2.5vw,1.8rem)', letterSpacing: '.12em', color: '#c47a0a' }}
-          >
+          Jiwon Lee
+          <span lang="ko" className="font-sans text-xl font-bold tracking-normal sm:text-2xl lg:mt-3 lg:block">
             이지원
           </span>
-        </div>
-
-        {/* Meta */}
-        <div className="flex flex-col" style={{ marginTop: 'clamp(1.5rem,4vw,2.5rem)', gap: 14 }}>
-          {/* Location + clock */}
-          <div
-            className="font-sans text-[11px] font-medium uppercase tracking-[.08em]"
-            style={{ color: 'rgba(242,236,224,.35)', display: 'flex', alignItems: 'center', gap: 10 }}
-          >
-            <span>Toronto · 43.65° N 79.38° W</span>
-            <span aria-hidden style={{ width: 1, height: 10, background: 'rgba(242,236,224,.15)', display: 'inline-block' }} />
-            <span>
-              <LiveClock seconds={false} />
-            </span>
-          </div>
-
-          {/* Role */}
-          <div
-            className="font-sans text-[12px] font-medium uppercase tracking-[.07em]"
-            style={{ color: 'rgba(242,236,224,.38)', display: 'flex', alignItems: 'center', gap: 10 }}
-          >
-            <span
-              style={{
-                width: 5, height: 5,
-                background: '#72c99a',
-                borderRadius: '50%',
-                animation: 'breathe 2.8s ease-in-out infinite',
-                flexShrink: 0,
-              }}
-            />
-            SWE Intern · INVENTIS Korea, Seoul
-          </div>
-
-          {/* Description */}
-          <p
-            className="font-sans font-light leading-relaxed"
-            style={{
-              fontSize: 14,
-              lineHeight: 1.72,
-              color: 'rgba(242,236,224,.5)',
-              maxWidth: '42ch',
-            }}
-          >
-            CS student at Western University building GPU simulations,
-            ML pipelines, and production web apps —
-            with a designer's eye for the interface.
-          </p>
-
-          {/* CTAs */}
-          <div className="flex items-center gap-3" style={{ marginTop: 4 }}>
-            <a
-              href="#projects"
-              className="font-sans text-[11px] font-bold uppercase tracking-[.07em] transition-opacity hover:opacity-80"
-              style={{
-                background: '#c47a0a',
-                color: '#142e1e',
-                padding: '12px 20px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 7,
-                textDecoration: 'none',
-                borderRadius: 2,
-              }}
-            >
-              Selected Work
-            </a>
-            <a
-              href="#ask"
-              className="font-sans text-[11px] font-bold uppercase tracking-[.07em] transition-colors"
-              style={{
-                background: 'transparent',
-                color: 'rgba(242,236,224,.55)',
-                border: '1px solid rgba(242,236,224,.2)',
-                padding: '12px 20px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 7,
-                textDecoration: 'none',
-                borderRadius: 2,
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.color = '#f2ece0';
-                (e.currentTarget as HTMLAnchorElement).style.borderColor = 'rgba(242,236,224,.4)';
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(242,236,224,.55)';
-                (e.currentTarget as HTMLAnchorElement).style.borderColor = 'rgba(242,236,224,.2)';
-              }}
-            >
-              Ask My AI →
-            </a>
-          </div>
+        </h1>
+        <p className="mt-3 max-w-[30ch] text-lg font-medium leading-snug sm:mt-5 sm:text-2xl">
+          I build real-time data and simulation software, then make it something people can use.
+        </p>
+        <ul className="mt-3 max-w-md divide-y divide-border border-y border-border text-[13px] leading-snug text-muted-foreground sm:mt-6 sm:text-sm sm:leading-relaxed">
+          <li className="py-1.5 sm:py-2.5">
+            CS at Western University (2023–2028) · Software Engineering Intern at INVENTIS Korea, Seoul
+          </li>
+          <li className="py-1.5 font-bold text-foreground sm:py-2.5">Open to hackathon teams and internships</li>
+        </ul>
+        <div className="mt-3 flex flex-wrap gap-2 max-sm:[&>a]:flex-1 max-sm:[&>a]:px-2 sm:mt-6">
+          <a href="#work" className="btn-primary">
+            See the work
+          </a>
+          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-line">
+            <FileText size={16} aria-hidden />
+            Résumé
+          </a>
+          <a href="https://github.com/JiwiKiwi19" target="_blank" rel="noopener noreferrer" className="btn-line">
+            <Github size={16} aria-hidden />
+            GitHub
+          </a>
         </div>
       </div>
 
-      {/* Mobile layout override */}
-      <style>{`
-        @media (max-width: 768px) {
-          #top { grid-template-columns: 1fr !important; }
-          #top > div:first-child { min-height: 45vw; }
-          #top > div:first-child > .portrait-frame { margin: 20px auto 0 !important; width: calc(100% - 40px); max-width: 300px; height: auto; aspect-ratio: 784 / 1344; flex: none !important; }
-          #top > div:first-child > .portrait-frame img { transform: none; object-position: center !important; }
-          #top > div:last-child { padding: 28px 24px 48px !important; }
-        }
-      `}</style>
-    </header>
-  );
-};
+      <div className="min-w-0 lg:col-span-7">
+        <PitchLab />
+      </div>
+    </div>
+  </section>
+);
 
 export default Hero;

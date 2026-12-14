@@ -5,7 +5,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 
 const rowClass =
@@ -23,27 +22,21 @@ const Contact = () => {
 
   return (
     <>
-      <section id="contact" aria-labelledby="contact-title" className="relative px-4 pb-24 pt-16 sm:px-6 md:pb-32 md:pt-20">
+      <section id="contact" aria-labelledby="contact-title" className="relative px-4 pb-20 pt-16 sm:px-6 md:pt-20">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             id="contact-title"
-            index="07"
-            eyebrow="Contact"
-            title={
-              <>
-                Let's <em>connect.</em>
-              </>
-            }
+            title="Let's connect"
             description="I'm always interested in internship opportunities, hackathon teams, and collaborations. The fastest way to reach me is email."
           />
 
-          <Reveal className="grid gap-12 md:grid-cols-12 md:gap-8">
+          <div className="grid gap-12 md:grid-cols-12 md:gap-8">
             {/* Email is the call to action, so it gets set at headline size */}
             <div className="md:col-span-7">
               <p className="slug mb-3">Email</p>
               <a
                 href="mailto:ousfame5@gmail.com"
-                className="font-display text-[clamp(2rem,5.4vw,4.5rem)] leading-none text-foreground underline decoration-primary decoration-2 underline-offset-[0.18em] transition-colors hover:text-primary"
+                className="break-all font-display text-[clamp(2.25rem,5.4vw,4.5rem)] font-extrabold leading-none text-foreground underline decoration-primary decoration-2 underline-offset-[0.18em] transition-colors hover:text-primary"
               >
                 ousfame5@gmail.com
               </a>
@@ -90,15 +83,15 @@ const Contact = () => {
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
         </div>
       </section>
 
       <footer className="px-4 sm:px-6">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 border-t-2 border-foreground py-6 text-sm text-muted-foreground sm:flex-row sm:items-baseline sm:justify-between">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 border-t border-border py-6 text-sm text-muted-foreground sm:flex-row sm:items-baseline sm:justify-between">
           <p>© {new Date().getFullYear()} Jiwon Lee</p>
           <p>Built with React, TypeScript, and Tailwind CSS.</p>
-          <p className="slug">43.65° N 79.38° W</p>
+          <p className="tabular-nums">43.65° N 79.38° W</p>
         </div>
       </footer>
     </>

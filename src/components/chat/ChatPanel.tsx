@@ -28,7 +28,7 @@ const STARTERS = [
   { label: "Tell me about Jiwon", prompt: "Tell me about Jiwon." },
   { label: "Explore his projects", prompt: "Walk me through Jiwon's projects. Which one is the most interesting?" },
   { label: "What's he working on now?", prompt: "What is Jiwon currently working on?" },
-  { label: "Explain ROCsim simply", prompt: "Explain ROCsim like I'm new to GPU programming." },
+  { label: "Explain RockSim simply", prompt: "Explain RockSim like I'm new to physics simulation." },
   { label: "Let's talk about AI", prompt: "What's happening in AI today?" },
   { label: "Weather in Seoul", prompt: "What's the weather like in Seoul right now, where Jiwon is interning?" },
 ];
@@ -147,7 +147,7 @@ function AssistantMessage({ message, onRetry }: { message: ChatMessage; onRetry:
         ))}
         {message.status === "stopped" && <p className="mt-2 font-mono text-[11px] text-muted-foreground">Stopped.</p>}
         {message.status === "error" && (
-          <p className="mt-2 flex items-start gap-2 border-l-2 border-destructive pl-3 text-sm text-foreground/90" role="alert">
+          <p className="mt-2 flex items-start gap-2 text-sm text-foreground/90" role="alert">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" aria-hidden />
             {message.error}
           </p>
@@ -163,7 +163,7 @@ function UserMessage({ message }: { message: ChatMessage }) {
     <li className="jai-message-in flex justify-end">
       <div className="max-w-[88%] sm:max-w-[78%]">
         <p className="slug mb-1.5 text-right">You</p>
-        <div className="whitespace-pre-wrap break-words border-r-2 border-primary bg-[hsl(var(--jai-user-bg))] px-4 py-2.5 text-[15.5px] leading-relaxed text-[hsl(var(--jai-user-fg))]">
+        <div className="whitespace-pre-wrap break-words rounded-sm bg-[hsl(var(--jai-user-bg))] px-4 py-2.5 text-[15.5px] leading-relaxed text-[hsl(var(--jai-user-fg))]">
           {message.content}
         </div>
       </div>
@@ -173,7 +173,7 @@ function UserMessage({ message }: { message: ChatMessage }) {
 
 function EmptyState({ onPick, onVoice }: { onPick: (prompt: string) => void; onVoice: () => void }) {
   return (
-    <div className="flex h-full flex-col justify-center gap-8 py-6">
+    <div className="flex min-h-full flex-col justify-center gap-8 py-6">
       <div className="flex items-start gap-4">
         <AiAvatar size={56} />
         <div>
@@ -189,17 +189,14 @@ function EmptyState({ onPick, onVoice }: { onPick: (prompt: string) => void; onV
       </div>
 
       <ul className="grid border-t border-border sm:grid-cols-2 sm:gap-x-8">
-        {STARTERS.map(({ label, prompt }, i) => (
+        {STARTERS.map(({ label, prompt }) => (
           <li key={label} className="border-b border-border">
             <button
               type="button"
               onClick={() => onPick(prompt)}
               className="group flex w-full items-center justify-between gap-3 py-3 text-left text-[15px] font-medium text-foreground transition-colors hover:text-primary"
             >
-              <span className="flex items-baseline gap-3">
-                <span className="font-mono text-[11px] text-primary">{String(i + 1).padStart(2, "0")}</span>
-                {label}
-              </span>
+              <span>{label}</span>
               <ArrowUpRight
                 size={16}
                 className="shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
@@ -244,7 +241,7 @@ const ChatPanel = () => {
   // Follow the conversation unless the visitor has scrolled up to read.
   useLayoutEffect(() => {
     const log = logRef.current;
-    if (log && stickToBottom.current) log.scrollTop = log.scrollHeight;
+    if (log && messages.length && stickToBottom.current) log.scrollTop = log.scrollHeight;
   }, [messages]);
 
   // Auto-grow the textarea up to a few lines.
